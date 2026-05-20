@@ -1,76 +1,70 @@
-# NexusProperty — Smart Building Command Center
+<h1 align="center">Web Dashboard Smart Building</h1>
 
-A premium, production-quality Smart Building and Property Management Dashboard UI styled as a futuristic enterprise IoT control center. Built using Vue 3, Vite, Tailwind CSS, Pinia, TypeScript, and Lucide icons.
+<p align="center">
+  <img src="https://img.shields.io/badge/Vue.js-3.x-4fc08d" alt="Vue.js Version" />
+  <img src="https://img.shields.io/badge/Tailwind%20CSS-4.x-06b6d4" alt="Tailwind CSS Version" />
+  <img src="https://img.shields.io/badge/TypeScript-5.x-blue" alt="TypeScript Version" />
+  <img src="https://img.shields.io/badge/Pinia-3.x-ffe082" alt="Pinia Version" />
+</p>
 
-## Features
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=vue,tailwind,typescript,pinia,vite" alt="Tech Stack" />
+</p>
 
-- **Dark Mode first premium aesthetics** with clean harmonious palettes (Google Sans typography, sleek transitions, neon accent touches).
-- **Comprehensive Smart Building IoT controls** with real-time analytics, charts (ApexCharts), and equipment status trackers.
-- **Enterprise-ready UI Components**:
-  - Full-featured Navigation Sidebar (collapsible with teleported hover tooltips).
-  - Modern Header with Command Palette search, alerts, notifications, and profile details.
-  - Interactive Property, Tenant, Unit, and Booking tables.
-  - Smart Building HVAC, Security, Lighting, and Elevator status dashboards.
-- **Developer-first Quality Tooling**:
-  - **Prettier**: Clean automated code formatting.
-  - **Husky**: Automated Git hooks running pre-commit formatting.
-  - **Commitlint**: Ensures commit messages match standard Conventional Commit conventions.
+## 📋 Project Description
 
-## Tech Stack
+A premium, production-quality Smart Building and Property Management Dashboard UI styled as a futuristic enterprise IoT control center. Built using Vue 3, Vite, Tailwind CSS, Pinia, TypeScript, and Lucide icons, providing advanced real-time status tracking, HVAC controls, occupancy insights, security management, and interactive charts for facility managers.
 
-- **Framework**: Vue 3 (Composition API, `<script setup>`)
-- **Build Tool**: Vite
-- **Styling**: Tailwind CSS
-- **Routing**: Vue Router 4
-- **State Management**: Pinia
-- **Charts**: ApexCharts / Vue3-ApexCharts
-- **Icons**: Lucide Vue Next
+## ✨ Key Features
 
-## Getting Started
+- Real-time IoT Smart Building Control Center (HVAC, Lighting, Security, Elevators)
+- Collapsible Sidebar with Teleported Viewport Tooltips and Interactive Badges
+- Dynamic Light & Slate Alabaster Theme Switching (with system-persistent localStorage)
+- Interactive Property, Tenant, Lease, and Booking Data Tables
+- Quality Assurance Developer Tooling (Prettier, Husky hooks, Commitlint)
 
-### Installation
+## 🚀 Tech Stack
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Mochrks/web-dashboard-smart-building.git
-   cd web-dashboard-smart-building
-   ```
+- Vue 3 (Composition API & `<script setup>`)
+- Tailwind CSS 4
+- TypeScript
+- Pinia Store Management
+- ApexCharts & Vue3-ApexCharts
+- Vite Build System
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+## 🔧 Prerequisites
 
-### Development
+- Node.js (v18 or later)
+- npm / yarn / pnpm
 
-Start the local development server:
-```bash
-npm run dev
-```
+## 🛠️ Installation
 
-### Production
+- **Clone the repository**
 
-Build the application for production:
-```bash
-npm run build
-```
+  ```bash
+  git clone https://github.com/Mochrks/web-dashboard-smart-building.git
+  cd web-dashboard-smart-building
+  ```
 
-Preview the production build:
-```bash
-npm run preview
-```
+- **Install dependencies**
 
-### Formatting
+  ```bash
+  npm install
+  ```
 
-To format all files manually using Prettier:
-```bash
-npm run format
-```
+- **Run the development server**
 
-## Commit Message Conventions
+  ```bash
+  npm run dev
+  ```
 
-Commit messages must follow the [Conventional Commits](https://www.conventionalcommits.org/) specification (enforced via Commitlint and Husky):
-- `feat: add light mode`
-- `fix: resolve sidebar scrolling issue`
-- `docs: update readme details`
-- `chore: add prettier quality tools`
+- The application will be running on [http://localhost:5173](http://localhost:5173).
+
+## Connect with me:
+
+[![GitHub](https://img.shields.io/badge/GitHub-333?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mochrks)
+[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/@Gdvisuel)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/mochrks)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/mochrks)
+[![Behance](https://img.shields.io/badge/Behance-1769FF?style=for-the-badge&logo=behance&logoColor=white)](https://behance.net/mochrks)
+[![Dribbble](https://img.shields.io/badge/Dribbble-EA4C89?style=for-the-badge&logo=dribbble&logoColor=white)](https://dribbble.com/mochrks)
