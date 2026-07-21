@@ -11,11 +11,11 @@
   <img src="https://skillicons.dev/icons?i=vue,tailwind,typescript,pinia,vite" alt="Tech Stack" />
 </p>
 
-## 📋 Project Description
+##  Project Description
 
 A premium, production-quality Smart Building and Property Management Dashboard UI styled as a futuristic enterprise IoT control center. Built using Vue 3, Vite, Tailwind CSS, Pinia, TypeScript, and Lucide icons, providing advanced real-time status tracking, HVAC controls, occupancy insights, security management, and interactive charts for facility managers.
 
-## ✨ Key Features
+##  Key Features
 
 - Real-time IoT Smart Building Control Center (HVAC, Lighting, Security, Elevators)
 - Collapsible Sidebar with Teleported Viewport Tooltips and Interactive Badges
@@ -23,7 +23,7 @@ A premium, production-quality Smart Building and Property Management Dashboard U
 - Interactive Property, Tenant, Lease, and Booking Data Tables
 - Quality Assurance Developer Tooling (Prettier, Husky hooks, Commitlint)
 
-## 🚀 Tech Stack
+##  Tech Stack
 
 - Vue 3 (Composition API & `<script setup>`)
 - Tailwind CSS 4
@@ -32,12 +32,12 @@ A premium, production-quality Smart Building and Property Management Dashboard U
 - ApexCharts & Vue3-ApexCharts
 - Vite Build System
 
-## 🔧 Prerequisites
+##  Prerequisites
 
 - Node.js (v18 or later)
 - npm / yarn / pnpm
 
-## 🛠️ Installation
+##  Installation
 
 - **Clone the repository**
 
