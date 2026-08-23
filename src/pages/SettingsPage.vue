@@ -21,23 +21,71 @@
     </div>
 
     <!-- Tabs switcher -->
-    <div class="tab-list w-full md:w-max flex">
-      <button
-        v-for="tab in tabs"
-        :key="tab.id"
-        class="tab-item flex-1 md:flex-none text-center"
-        :class="{ active: activeTab === tab.id }"
-        @click="activeTab = tab.id"
-      >
-        <span class="flex items-center justify-center gap-2">
-          <component :is="tab.icon" :size="14" />
-          {{ tab.name }}
-        </span>
-      </button>
+    <div class="w-full overflow-x-auto pb-2 -mb-2 scrollbar-none">
+      <div class="tab-list flex w-max">
+        <button
+          v-for="tab in tabs"
+          :key="tab.id"
+          class="tab-item flex-none text-center"
+          :class="{ active: activeTab === tab.id }"
+          @click="activeTab = tab.id"
+        >
+          <span class="flex items-center justify-center gap-2">
+            <component :is="tab.icon" :size="14" />
+            {{ tab.name }}
+          </span>
+        </button>
+      </div>
     </div>
 
     <!-- Tab Contents -->
     <div class="grid grid-cols-1 gap-6">
+      <!-- Account Settings -->
+      <DashCard
+        v-if="activeTab === 'account'"
+        title="Account Profile"
+        subtitle="Manage your personal information and security"
+      >
+        <div class="flex flex-col md:flex-row gap-6 mt-4">
+          <!-- Avatar -->
+          <div class="flex flex-col items-center gap-3">
+            <div class="w-20 h-20 rounded-full bg-accent/20 text-accent flex items-center justify-center text-2xl font-bold">
+              AM
+            </div>
+            <button class="btn btn-secondary btn-sm">Change Avatar</button>
+          </div>
+          <!-- Form -->
+          <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="space-y-1.5">
+              <label class="text-xs font-semibold text-text-secondary">Full Name</label>
+              <input type="text" class="input text-sm" value="Alexander Mitchell" />
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-xs font-semibold text-text-secondary">Email Address</label>
+              <input type="email" class="input text-sm" value="alexander.m@nexusproperty.com" />
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-xs font-semibold text-text-secondary">Role / Title</label>
+              <input type="text" class="input text-sm" value="Building Manager" disabled />
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-xs font-semibold text-text-secondary">Phone Number</label>
+              <input type="tel" class="input text-sm" value="+1 (555) 123-4567" />
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 pt-6 border-t border-border">
+          <h3 class="text-sm font-semibold text-text-primary mb-4">Password & Security</h3>
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-text-primary">Change Password</p>
+              <p class="text-xs text-text-muted mt-0.5">Last changed 3 months ago</p>
+            </div>
+            <button class="btn btn-secondary btn-sm">Update Password</button>
+          </div>
+        </div>
+      </DashCard>
+
       <!-- General Settings -->
       <DashCard
         v-if="activeTab === 'general'"
@@ -79,6 +127,90 @@
               <option value="en-US">English (United States)</option>
               <option value="id-ID">Bahasa Indonesia</option>
             </select>
+          </div>
+        </div>
+      </DashCard>
+
+      <!-- Notifications Settings -->
+      <DashCard
+        v-if="activeTab === 'notifications'"
+        title="Push Notifications"
+        subtitle="Configure which alerts you receive in the dashboard"
+      >
+        <div class="space-y-4 mt-4">
+          <div class="flex items-center justify-between p-3 border border-border rounded-lg bg-bg-card-secondary/50">
+            <div>
+              <p class="text-sm font-medium text-text-primary">Maintenance Alerts</p>
+              <p class="text-xs text-text-muted mt-0.5">Receive notifications for new work orders and maintenance requests.</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" value="" class="sr-only peer" checked>
+              <div class="w-9 h-5 bg-border rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-accent"></div>
+            </label>
+          </div>
+          
+          <div class="flex items-center justify-between p-3 border border-border rounded-lg bg-bg-card-secondary/50">
+            <div>
+              <p class="text-sm font-medium text-text-primary">Payment & Billing</p>
+              <p class="text-xs text-text-muted mt-0.5">Alerts when invoices are paid or overdue.</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" value="" class="sr-only peer" checked>
+              <div class="w-9 h-5 bg-border rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-accent"></div>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between p-3 border border-border rounded-lg bg-bg-card-secondary/50">
+            <div>
+              <p class="text-sm font-medium text-text-primary">Security & Access</p>
+              <p class="text-xs text-text-muted mt-0.5">Real-time alerts for unauthorized access or security breaches.</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" value="" class="sr-only peer" checked>
+              <div class="w-9 h-5 bg-border rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-accent"></div>
+            </label>
+          </div>
+        </div>
+      </DashCard>
+
+      <!-- Email Settings -->
+      <DashCard
+        v-if="activeTab === 'email'"
+        title="Email Preferences"
+        subtitle="Manage your email subscription and reports"
+      >
+        <div class="space-y-4 mt-4">
+          <div class="flex items-center justify-between p-3 border border-border rounded-lg bg-bg-card-secondary/50">
+            <div>
+              <p class="text-sm font-medium text-text-primary">Weekly Performance Report</p>
+              <p class="text-xs text-text-muted mt-0.5">A weekly summary of occupancy, revenue, and pending work orders.</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" value="" class="sr-only peer" checked>
+              <div class="w-9 h-5 bg-border rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-accent"></div>
+            </label>
+          </div>
+          
+          <div class="flex items-center justify-between p-3 border border-border rounded-lg bg-bg-card-secondary/50">
+            <div>
+              <p class="text-sm font-medium text-text-primary">Monthly Billing Invoice</p>
+              <p class="text-xs text-text-muted mt-0.5">Receive a detailed monthly breakdown of all collected rents and expenses.</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" value="" class="sr-only peer" checked>
+              <div class="w-9 h-5 bg-border rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-accent"></div>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between p-3 border border-border rounded-lg bg-bg-card-secondary/50">
+            <div>
+              <p class="text-sm font-medium text-text-primary">Marketing & Product Updates</p>
+              <p class="text-xs text-text-muted mt-0.5">News about new features and upcoming webinars.</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" value="" class="sr-only peer">
+              <div class="w-9 h-5 bg-border rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-accent"></div>
+            </label>
           </div>
         </div>
       </DashCard>
@@ -145,7 +277,7 @@
           >
             <div class="flex items-center gap-3">
               <div
-                class="w-10 h-10 rounded-lg bg-blue-muted text-blue flex items-center justify-center font-bold text-sm"
+                class="px-3 py-1.5 rounded-full bg-blue-muted text-blue flex items-center justify-center font-bold text-xs"
               >
                 Stripe
               </div>
@@ -169,7 +301,7 @@
           >
             <div class="flex items-center gap-3">
               <div
-                class="w-10 h-10 rounded-lg bg-accent-muted text-accent flex items-center justify-center font-bold text-sm"
+                class="px-3 py-1.5 rounded-full bg-accent-muted text-accent flex items-center justify-center font-bold text-xs"
               >
                 Twilio
               </div>
@@ -238,12 +370,15 @@
 <script setup lang="ts">
   import { ref } from 'vue'
   import DashCard from '@/components/shared/DashCard.vue'
-  import { Save, Sliders, Cpu, Key, Users, Settings } from 'lucide-vue-next'
+  import { Save, Sliders, Cpu, Key, Users, Settings, User, Bell, Mail } from 'lucide-vue-next'
 
-  const activeTab = ref('general')
+  const activeTab = ref('account')
 
   const tabs = [
+    { id: 'account', name: 'Account', icon: User },
     { id: 'general', name: 'General', icon: Sliders },
+    { id: 'notifications', name: 'Notifications', icon: Bell },
+    { id: 'email', name: 'Email', icon: Mail },
     { id: 'iot', name: 'IoT Calibrator', icon: Cpu },
     { id: 'integrations', name: 'Integrations', icon: Key },
     { id: 'users', name: 'Admin Team', icon: Users },

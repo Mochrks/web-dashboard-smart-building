@@ -11,27 +11,7 @@
       <Menu :size="20" />
     </button>
 
-    <!-- Sidebar Toggle (Desktop) -->
-    <button
-      class="hidden lg:flex btn-ghost btn-icon"
-      @click="store.toggleSidebar"
-      aria-label="Toggle sidebar"
-    >
-      <PanelLeftClose v-if="!store.sidebarCollapsed" :size="18" />
-      <PanelLeftOpen v-else :size="18" />
-    </button>
-
-    <!-- Page Title -->
-    <div class="flex items-center gap-2">
-      <h2 class="text-base font-semibold text-text-primary">
-        {{ currentPageTitle }}
-      </h2>
-    </div>
-
-    <!-- Spacer -->
-    <div class="flex-1" />
-
-    <!-- Search -->
+    <!-- Search (Desktop) -->
     <button
       class="hidden md:flex items-center gap-2 px-3 py-2 rounded-lg bg-bg-card-secondary border border-border text-text-muted text-sm hover:border-border-light transition-colors w-64"
       @click="store.toggleCommandPalette"
@@ -44,6 +24,9 @@
       >
     </button>
 
+    <!-- Spacer -->
+    <div class="flex-1" />
+
     <!-- Action Icons -->
     <div class="flex items-center gap-1">
       <!-- Search (Mobile) -->
@@ -54,6 +37,18 @@
       >
         <Search :size="18" />
       </button>
+
+      <!-- Messages -->
+      <router-link
+        to="/messages"
+        class="btn-ghost btn-icon relative"
+        aria-label="Messages"
+      >
+        <MessageSquare :size="18" />
+        <span
+          class="absolute top-1 right-1 w-2 h-2 rounded-full bg-accent"
+        ></span>
+      </router-link>
 
       <!-- Notifications -->
       <div class="relative">
@@ -165,6 +160,7 @@
     AlertCircle,
     CheckCircle2,
     Info,
+    MessageSquare,
   } from 'lucide-vue-next'
 
   const route = useRoute()

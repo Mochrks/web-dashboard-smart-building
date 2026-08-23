@@ -1,18 +1,20 @@
 <template>
   <div class="flex h-screen overflow-hidden bg-bg-primary">
     <!-- Mobile Sidebar Overlay -->
+    <Transition name="fade">
+      <div
+        v-if="store.mobileSidebarOpen"
+        class="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+        @click="store.closeMobileSidebar"
+      />
+    </Transition>
     <Transition name="sidebar">
-      <div v-if="store.mobileSidebarOpen" class="fixed inset-0 z-50 lg:hidden">
-        <div
-          class="absolute inset-0 bg-black/60 backdrop-blur-sm"
-          @click="store.closeMobileSidebar"
-        />
-        <aside
-          class="relative h-full w-72 overflow-y-auto bg-bg-card border-r border-border"
-        >
-          <AppSidebar @navigate="store.closeMobileSidebar" />
-        </aside>
-      </div>
+      <aside
+        v-if="store.mobileSidebarOpen"
+        class="fixed inset-y-0 left-0 z-50 h-full w-72 overflow-y-auto bg-bg-card border-r border-border lg:hidden"
+      >
+        <AppSidebar @navigate="store.closeMobileSidebar" />
+      </aside>
     </Transition>
 
     <!-- Desktop Sidebar -->

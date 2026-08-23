@@ -2,12 +2,13 @@
   <div class="flex flex-col h-full">
     <!-- Logo Section -->
     <div
-      class="flex items-center border-b border-border flex-shrink-0 transition-all duration-300"
+      class="flex items-center border-b border-border flex-shrink-0 transition-all duration-300 relative"
       :class="
-        store.sidebarCollapsed ? 'justify-center px-0 py-5' : 'gap-3 px-5 py-5'
+        store.sidebarCollapsed ? 'justify-center px-0 py-5' : 'gap-3 px-4 py-5'
       "
     >
       <div
+        v-if="!store.sidebarCollapsed"
         class="w-9 h-9 rounded-lg bg-accent flex items-center justify-center flex-shrink-0"
       >
         <svg
@@ -25,12 +26,21 @@
           <polyline points="9 22 9 12 15 12 15 22" />
         </svg>
       </div>
-      <div v-if="!store.sidebarCollapsed" class="overflow-hidden">
+      <div v-if="!store.sidebarCollapsed" class="flex-1 overflow-hidden">
         <h1 class="text-sm font-bold text-text-primary tracking-tight truncate">
           NexusProperty
         </h1>
         <p class="text-[11px] text-text-muted truncate">Smart Building OS</p>
       </div>
+
+      <button
+        class="hidden lg:flex btn-ghost btn-icon p-1.5"
+        @click="store.toggleSidebar"
+        aria-label="Toggle sidebar"
+      >
+        <PanelLeftClose v-if="!store.sidebarCollapsed" :size="16" />
+        <PanelLeftOpen v-else :size="20" />
+      </button>
     </div>
 
     <!-- Navigation -->
@@ -103,20 +113,14 @@
     <!-- User Section -->
     <div class="border-t border-border p-3 flex-shrink-0">
       <div
-        class="flex items-center rounded-lg hover:bg-bg-hover transition-colors cursor-pointer"
+        class="relative flex items-center rounded-lg hover:bg-bg-hover transition-colors cursor-pointer"
         :class="[
           store.sidebarCollapsed
             ? 'justify-center px-0 py-2'
             : 'gap-3 px-3 py-2.5',
+          showUserMenu ? 'bg-bg-hover' : ''
         ]"
-        @mouseenter="
-          showTooltip(
-            $event,
-            `${store.currentUser.name} (${store.currentUser.role})`
-          )
-        "
-        @mouseleave="hideTooltip"
-        @click="hideTooltip"
+        @click="showUserMenu = !showUserMenu"
       >
         <div
           class="avatar bg-accent/20 text-accent text-xs flex items-center justify-center"
@@ -131,6 +135,26 @@
             {{ store.currentUser.role }}
           </p>
         </div>
+        <div v-if="!store.sidebarCollapsed" class="text-text-muted">
+          <ChevronUp :size="14" v-if="showUserMenu" />
+          <ChevronDown :size="14" v-else />
+        </div>
+
+        <!-- User Menu Popup -->
+        <Transition name="page">
+          <div v-if="showUserMenu" class="absolute bottom-[calc(100%+8px)] bg-bg-card border border-border rounded-lg shadow-elevated overflow-hidden z-50 py-1"
+               :class="store.sidebarCollapsed ? 'left-0 w-48' : 'left-0 right-0'">
+            <router-link to="/settings" class="flex items-center gap-2 px-3 py-2 text-sm text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors w-full" @click.stop="showUserMenu = false">
+              <Settings :size="14" />
+              Account Settings
+            </router-link>
+            <div class="my-1 border-t border-border"></div>
+            <button class="flex items-center gap-2 px-3 py-2 text-sm text-danger hover:bg-danger-muted transition-colors w-full text-left" @click.stop="handleLogout">
+              <LogOut :size="14" />
+              Logout
+            </button>
+          </div>
+        </Transition>
       </div>
     </div>
   </div>
@@ -184,6 +208,11 @@
     Bell,
     UserCog,
     Settings,
+    ChevronDown,
+    ChevronUp,
+    LogOut,
+    PanelLeftClose,
+    PanelLeftOpen,
   } from 'lucide-vue-next'
   import type { Component } from 'vue'
 
@@ -196,6 +225,14 @@
 
   const route = useRoute()
   const store = useAppStore()
+
+  const showUserMenu = ref(false)
+
+  function handleLogout() {
+    showUserMenu.value = false
+    // Logic for logout goes here
+    console.log('Logging out...')
+  }
 
   // Tooltip positioning state
   const activeTooltip = ref<{ text: string; x: number; y: number } | null>(null)
