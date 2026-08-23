@@ -118,7 +118,7 @@
           store.sidebarCollapsed
             ? 'justify-center px-0 py-2'
             : 'gap-3 px-3 py-2.5',
-          showUserMenu ? 'bg-bg-hover' : ''
+          showUserMenu ? 'bg-bg-hover' : '',
         ]"
         @click="showUserMenu = !showUserMenu"
       >
@@ -142,14 +142,24 @@
 
         <!-- User Menu Popup -->
         <Transition name="page">
-          <div v-if="showUserMenu" class="absolute bottom-[calc(100%+8px)] bg-bg-card border border-border rounded-lg shadow-elevated overflow-hidden z-50 py-1"
-               :class="store.sidebarCollapsed ? 'left-0 w-48' : 'left-0 right-0'">
-            <router-link to="/settings" class="flex items-center gap-2 px-3 py-2 text-sm text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors w-full" @click.stop="showUserMenu = false">
+          <div
+            v-if="showUserMenu"
+            class="absolute bottom-[calc(100%+8px)] bg-bg-card border border-border rounded-lg shadow-elevated overflow-hidden z-50 py-1"
+            :class="store.sidebarCollapsed ? 'left-0 w-48' : 'left-0 right-0'"
+          >
+            <router-link
+              to="/settings"
+              class="flex items-center gap-2 px-3 py-2 text-sm text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors w-full"
+              @click.stop="showUserMenu = false"
+            >
               <Settings :size="14" />
               Account Settings
             </router-link>
             <div class="my-1 border-t border-border"></div>
-            <button class="flex items-center gap-2 px-3 py-2 text-sm text-danger hover:bg-danger-muted transition-colors w-full text-left" @click.stop="handleLogout">
+            <button
+              class="flex items-center gap-2 px-3 py-2 text-sm text-danger hover:bg-danger-muted transition-colors w-full text-left"
+              @click.stop="handleLogout"
+            >
               <LogOut :size="14" />
               Logout
             </button>

@@ -554,8 +554,7 @@ body {
 /* Sidebar transition */
 .sidebar-enter-active,
 .sidebar-leave-active {
-  transition:
-    transform 0.3s ease;
+  transition: transform 0.3s ease;
 }
 .sidebar-enter-from,
 .sidebar-leave-to {
